@@ -1,10 +1,14 @@
-<img src="assets/logo.png" width="112" height="112" alt="Fulmar logo">
+<img src="assets/logo.png" width="112" height="112" alt="A grey and white fulmar glides with its wings held level.">
 
 # Fulmar
 
 Choose a contiguous commit offset from an out-of-order delivery trace. This Blyx workflow framework is part of the queues and messaging collection.
 
 Committing the largest acknowledged offset can skip a message that is still in flight. Advance only through a contiguous prefix. [RabbitMQ, consumer acknowledgements](https://www.rabbitmq.com/docs/confirms)
+
+## Editor extension
+
+Install **RahulChaube.blyx-fulmar** to run the worked example and use the framework’s function completions in a Blyx file. Open an empty `.blyx` file, enter `blyx-fulmar-demo`, then choose **Blyx: Run File**. [Editor downloads](https://www.blyx-lang.space/packages/fulmar#editor) · [Download the extension](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-fulmar-0.1.0.vsix) · [Starter with framework source](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-fulmar-starter-0.1.0.zip)
 
 ## Install and run
 
@@ -82,7 +86,7 @@ This release includes identical copies of both library modules so a tagged clone
 
 ## Verification and contributions
 
-The regression suite in [tests.blyx](tests.blyx) checks the example, boundary cases and invalid inputs. Include a short reproducer and your compiler version in [an issue](https://github.com/Rahulchaube1/blyx-fulmar/issues). The source is dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE). The package artwork uses [Lucide icons](https://lucide.dev/license); see [artwork notices](assets/NOTICE.txt).
+The regression suite in [tests.blyx](tests.blyx) checks the example, boundary cases and invalid inputs. Include a short reproducer and your compiler version in [an issue](https://github.com/Rahulchaube1/blyx-fulmar/issues). The source is dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE). The [artwork notice](assets/NOTICE.txt) records credits for earlier editions.
 
 ## Connect with Rahul Chaube
 

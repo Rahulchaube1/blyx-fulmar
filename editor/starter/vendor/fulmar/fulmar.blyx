@@ -1,0 +1,68 @@
+use offsetgap;
+use ackprefix;
+
+fn fulmar_hasid(values: vector, key: f64) -> bool {
+    let mut i = 0;
+    while i < len(values) {
+        if at(values, i) == key {
+            return true;
+        }
+        i += 1;
+    }
+    false
+}
+
+fn fulmar_finite(values: vector) -> bool {
+    let mut i = 0;
+    while i < len(values) {
+        let value = at(values, i);
+        if !(value - value == 0.0) {
+            return false;
+        }
+        i += 1;
+    }
+    true
+}
+
+fn fulmar_counts(values: vector) -> bool {
+    let mut i = 0;
+    while i < len(values) {
+        let value = at(values, i);
+        if !(value >= 0.0 && value <= 9007199254740991.0 && value % 1.0 == 0.0) {
+            return false;
+        }
+        i += 1;
+    }
+    true
+}
+
+fn fulmar_compute(delivered: vector, acked: vector, start: f64) -> vector {
+    let seen = offsetgap_scan(delivered, start);
+    if len(seen) == 0 {
+        return [];
+    }
+    let mut i = 0;
+    while i < len(acked) {
+        let key = at(acked, i);
+        if key >= start && !fulmar_hasid(delivered, key) {
+            return [];
+        }
+        i += 1;
+    }
+    let prefix = ackprefix_advance(acked, start);
+    if len(prefix) == 0 {
+        return [];
+    }
+    [at(prefix, 0), at(seen, 0), at(seen, 1), at(seen, 2)]
+}
+
+// Choose a contiguous commit offset from an out-of-order delivery trace.
+// Returns [next commit, observed gaps, stale deliveries, per-trace high water]. Acknowledgements at or beyond start must refer to delivered offsets in this trace.
+pub fn fulmar_checkpoint(delivered: vector, acked: vector, start: f64) -> vector {
+    if !fulmar_counts(delivered) { return []; }
+    if !fulmar_counts(acked) { return []; }
+    if !(start >= 0.0 && start <= 9007199254740991.0 && start % 1.0 == 0.0) { return []; }
+    let result = fulmar_compute(delivered, acked, start);
+    if !fulmar_finite(result) { return []; }
+    result
+}
