@@ -1,0 +1,30 @@
+use std::cli;
+use console;
+use fulmar;
+
+fn main() {
+    let argv = cli_args();
+    let count = args_len(argv);
+    if count == 1 && args_at(argv, 0) == "--help" {
+        println!("Choose a contiguous commit offset from an out-of-order delivery trace.");
+        println!("Usage: fulmar delivered acked start");
+        println!("Vector arguments are comma-separated; use [] for an empty vector.");
+        return;
+    }
+    let mut result = [];
+    if count == 0 {
+        result = fulmar_checkpoint([4, 6, 5, 6], [4, 6], 4.0);
+    } else {
+        if count != 3 { stderr_line("Wrong argument count. Use --help."); process_exit(2); }
+        let delivered = console_vector(args_at(argv, 0));
+        let acked = console_vector(args_at(argv, 1));
+        let start = console_value(args_at(argv, 2));
+        result = fulmar_checkpoint(delivered, acked, start);
+    }
+    if len(result) == 0 { stderr_line("Invalid input for Fulmar. See the package input contract."); process_exit(1); }
+    let mut i = 0;
+    while i < len(result) {
+        println!(at(result, i));
+        i += 1;
+    }
+}
