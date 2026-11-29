@@ -6,6 +6,9 @@ Choose a contiguous commit offset from an out-of-order delivery trace. This Blyx
 
 Committing the largest acknowledged offset can skip a message that is still in flight. Advance only through a contiguous prefix. [RabbitMQ, consumer acknowledgements](https://www.rabbitmq.com/docs/confirms)
 
+<!-- blyx-repository-traffic -->
+[![GitHub views, clones, stars and forks for blyx-fulmar](https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/refs/heads/codex/github-traffic/cards/blyx-fulmar.svg)](https://github.com/Rahulchaube1/blyxxxx/blob/codex/github-traffic/README.md#blyx-fulmar)
+
 ## Editor extension
 
 Install **RahulChaube.blyx-fulmar** to run the worked example and use the framework’s function completions in a Blyx file. Open an empty `.blyx` file, enter `blyx-fulmar-demo`, then choose **Blyx: Run File**. [Editor downloads](https://www.blyx-lang.space/packages/fulmar#editor) · [Download the extension](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-fulmar-0.1.0.vsix) · [Starter with framework source](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-fulmar-starter-0.1.0.zip)
