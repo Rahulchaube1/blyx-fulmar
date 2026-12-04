@@ -1,0 +1,11 @@
+use std::cli;
+use std::text;
+use window;
+use batch;
+
+fn main() {
+    let binding = fulmar_bind_columns("trace_id\tstart\tacked\tdelivered");
+    let result = fulmar_bound_record(binding, "request-42\t4.0\t4,6\t4,6,5,6");
+    println!("Bound result");
+    println!(result);
+}
